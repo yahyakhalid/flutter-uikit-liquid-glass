@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- README cover and GitHub social preview (1280x640). Rendered by tool/design/render.py.
+     #ar = Arabic cover, #social = English at 1x for the repository's social preview.
+     The phones show REAL iPhone screenshots from docs/media/raw/; until they exist, an empty frame says so. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; color: #121528; background: #f4f5f9; position: relative; }
+  body.ar { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; }
+  code { font-family: 'IBM Plex Mono', monospace; direction: ltr; unicode-bidi: isolate; }
+
+  /* No fake glass anywhere on this cover: the only glass shown is the real one, inside the iPhone screenshots.
+     The colour stage is the demo's own tiles (the content the real glass bends), as flat colour. */
+  .stage { position: absolute; inset-inline-end: 0; top: 0; bottom: 0; width: 600px; overflow: hidden;
+    border-start-start-radius: 56px; border-end-start-radius: 56px; background: #f4f5f9; }
+  .field { position: absolute; inset: -60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-6deg); }
+  .tile { border-radius: 36px; position: relative; overflow: hidden; height: 250px; }
+  .tile b { position: absolute; inset-inline-end: 14px; bottom: -34px; font-size: 210px; line-height: 1; font-weight: 700; color: rgba(255,255,255,.9); font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; }
+
+  .slab { position: absolute; inset-inline-start: 72px; top: 84px; width: 560px; height: 470px; display: flex; flex-direction: column; }
+  h1 { font-size: 64px; line-height: 1.02; font-weight: 700; letter-spacing: -.025em; }
+  .ar h1 { font-size: 60px; line-height: 1.25; letter-spacing: 0; }
+  .lede { margin-top: 22px; font-size: 23px; line-height: 1.45; color: #3a3f55; }
+  .ar .lede { font-size: 22px; line-height: 1.7; }
+  .lede code { font-size: 21px; font-weight: 600; color: #0a6cff; }
+  .facts { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .facts span { font-size: 17px; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ee; }
+  .repo { position: absolute; inset-inline-start: 72px; bottom: 40px; font-size: 16px; color: #5d6278; font-weight: 500; }
+
+  .phones { position: absolute; inset-inline-end: 64px; top: 40px; width: 470px; height: 600px; }
+  /* A phone drawn in CSS: brushed-metal edge, black bezel, Dynamic Island, side buttons, glass glare.
+     Our own drawing (no Apple artwork, no logo). */
+  .phone {
+    position: absolute; width: 262px; height: 548px; border-radius: 54px; padding: 4px;
+    background: linear-gradient(145deg, #f1f2f5 0%, #a9adb6 18%, #e4e6ea 34%, #7d818a 52%, #d7d9de 70%, #8a8e97 86%, #eef0f3 100%);
+    box-shadow: 0 50px 80px -30px rgba(0,0,0,.65), 0 18px 30px -18px rgba(0,0,0,.5);
+  }
+  .bezel { width: 100%; height: 100%; border-radius: 50px; padding: 9px; background: #050506; position: relative;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #1d2030; display: grid; place-items: center; position: relative; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .island { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); width: 84px; height: 25px; border-radius: 20px; background: #000; z-index: 3; }
+  .glare { position: absolute; inset: 9px; border-radius: 42px; z-index: 4; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 100%); }
+  .btn { position: absolute; width: 4px; border-radius: 3px; background: linear-gradient(90deg, #6f737c, #d9dbe0, #8a8e97); }
+  .btn.l { left: -3px; } .btn.r { right: -3px; }
+  .b-action { top: 104px; height: 30px; } .b-up { top: 152px; height: 52px; } .b-down { top: 214px; height: 52px; }
+  .b-power { top: 168px; height: 82px; } .b-cam { top: 330px; height: 46px; }
+  .phone .missing { color: #b9bdd0; font-size: 17px; text-align: center; padding: 22px; border: 2px dashed #4a4f68; border-radius: 24px; margin: 22px; line-height: 1.5; }
+  /* Accents cut from the REAL iPhone screenshot: Apple's own glass tab bar, enlarged at the stage's edge.
+     They only appear once a real screenshot exists; nothing here imitates glass. */
+  .slice { position: absolute; z-index: 5; border-radius: 30px; background-repeat: no-repeat; background-color: #fff;
+    box-shadow: 0 30px 50px -24px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.06); }
+  .p1 { inset-inline-start: 0; top: 0; z-index: 2; transform: rotate(-3deg); }
+  .p2 { inset-inline-end: 0; top: 44px; transform: rotate(4deg); }
+
+  /* Apple's official iPhone 17 Pro bezel, when it is present in tool/design/.apple/ (git-ignored: Apple's licence
+     does not allow redistributing it). The PNG is 1350x2760 with the screen opening at x 72..1277, y 69..2690. */
+  .phone.apple { width: 268px; height: 548px; padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 34px 34px rgba(0,0,0,.45)); }
+  .phone.apple .btn, .phone.apple .island, .phone.apple .glare { display: none; }
+  .phone.apple .bezel { position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; padding: 0; border-radius: 14.5%/7%; background: #1d2030; box-shadow: none; overflow: hidden; }
+  .phone.apple .screen { border-radius: 0; }
+  .phone.apple .frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+</style>
+</head>
+<body>
+  <div class="stage"><div class="field" id="field"></div></div>
+
+  <div class="slab">
+    <h1 data-en="Real Liquid Glass in&nbsp;Flutter" data-ar="زجاج iOS&nbsp;26 الحقيقي في&nbsp;Flutter"></h1>
+    <p class="lede"
+       data-en="Apple’s own &lt;code&gt;UIGlassEffect&lt;/code&gt; and &lt;code&gt;UITabBar&lt;/code&gt;, hosted inside your Flutter app on iOS&amp;nbsp;26. One Swift file, no package, and a Dart fallback everywhere else."
+       data-ar="&lt;code&gt;UIGlassEffect&lt;/code&gt; و&lt;code&gt;UITabBar&lt;/code&gt; من آبل نفسها، داخل تطبيق Flutter على iOS&amp;nbsp;26. ملف Swift واحد، بلا مكتبة، وبديل Dart لباقي الأجهزة."></p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="repo">github.com/yahyakhalid/flutter-uikit-liquid-glass</div>
+
+  <div class="phones">
+    <div class="phone p1">
+      <i class="btn l b-action"></i><i class="btn l b-up"></i><i class="btn l b-down"></i><i class="btn r b-power"></i><i class="btn r b-cam"></i>
+      <div class="bezel"><div class="island"></div><div class="screen" id="s1"></div><div class="glare"></div></div>
+    </div>
+    <div class="phone p2">
+      <i class="btn l b-action"></i><i class="btn l b-up"></i><i class="btn l b-down"></i><i class="btn r b-power"></i><i class="btn r b-cam"></i>
+      <div class="bezel"><div class="island"></div><div class="screen" id="s2"></div><div class="glare"></div></div>
+    </div>
+  </div>
+
+<script>
+  const mode = location.hash.slice(1);
+  const ar = mode === 'ar';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.body.classList.toggle('ar', ar);
+  for (const el of document.querySelectorAll('[data-en]')) el.innerHTML = ar ? el.dataset.ar : el.dataset.en;
+
+  const facts = ar
+    ? ['زجاج أصلي على iOS 26', 'من اليمين لليسار', 'شرح بالعربي والإنكليزي', 'برومبت جاهز للذكاء الاصطناعي']
+    : ['Native on iOS 26', 'Right-to-left ready', 'Guide in English + Arabic', 'Ready-made AI prompt'];
+  document.getElementById('facts').innerHTML = facts.map((f) => `<span>${f}</span>`).join('');
+
+  const gradients = [['#ff5e62','#ff9966'],['#0061ff','#60efff'],['#a8e063','#56ab2f'],['#8e2de2','#da22ff'],['#ffd200','#f7971e'],['#00c9a7','#92fe9d'],
+                     ['#ff4e9b','#ffb3d1'],['#2bc0e4','#eaecc6'],['#141e30','#3a6073'],['#ddb892','#b08968'],['#134e5e','#71b280'],['#4a00e0','#8e2de2']];
+  const glyphs = ar ? 'أبتثجحخدذرزسشصضطظعغفقكلم' : 'ABCDEFGHIJKLMNOPQRSTUVWX';
+  document.getElementById('field').innerHTML = Array.from({ length: 18 }, (_, i) => {
+    const [a, b] = gradients[(i * 5) % gradients.length];
+    return `<div class="tile" style="background:linear-gradient(135deg,${a},${b})"><b>${[...glyphs][i % [...glyphs].length]}</b></div>`;
+  }).join('');
+
+  // Real iPhone screenshots only. Simulator files (named *-sim.png) are used only if no device shot exists.
+  const shots = ar ? ['02-gallery-ar', '05-playground-ar-dark'] : ['01-gallery-en', '03-playground-en'];
+  const raw = '../../docs/media/raw/';
+  // The native tab bar lives in the bottom ~15% of an iPhone screenshot: show it enlarged as an accent.
+  function accents(src, w, h) {
+    const band = 0.15, width = 420, scale = width / w;
+    const el = document.createElement('div');
+    el.className = 'slice';
+    Object.assign(el.style, {
+      width: width + 'px', height: Math.round(h * band * scale) + 'px',
+      backgroundImage: `url("${src}")`, backgroundSize: `${width}px auto`, backgroundPosition: 'center bottom',
+      bottom: '26px', insetInlineEnd: '150px',
+    });
+    document.body.append(el);
+  }
+
+  // Use Apple's bezel if it is available locally; otherwise the CSS-drawn phone stays.
+  const bezels = ['iphone-17-pro-silver', 'iphone-17-pro-deep-blue'];
+  document.querySelectorAll('.phone').forEach((phone, i) => {
+    const frame = new Image();
+    frame.className = 'frame';
+    frame.onload = () => { phone.classList.add('apple'); phone.append(frame); };
+    frame.src = `.apple/${bezels[i % bezels.length]}.png`;
+  });
+
+  shots.forEach((name, i) => {
+    const host = document.getElementById('s' + (i + 1));
+    const img = new Image();
+    img.onload = () => { host.replaceChildren(img); if (i === 0) accents(img.src, img.naturalWidth, img.naturalHeight); };
+    img.onerror = () => {
+      const sim = new Image();
+      sim.onload = () => host.replaceChildren(sim);
+      sim.onerror = () => host.innerHTML = `<div class="missing">${ar ? 'لقطة آيفون حقيقية<br>(لم تصل بعد)' : 'Real iPhone screenshot<br>(not in yet)'}</div>`;
+      sim.src = raw + name + '-sim.png';
+    };
+    img.src = raw + name + '.png';
+  });
+</script>
+</body>
+</html>

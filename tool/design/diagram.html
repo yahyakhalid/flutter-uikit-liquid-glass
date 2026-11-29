@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- "How it works" diagram. Rendered to docs/images/how-it-works[-ar].png by tool/design/render.py.
+     Open with #ar for the Arabic version. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #121528;
+    --muted: #5d6278;
+    --paper: #eef1f8;
+    --blue: #0a6cff;
+    --orange: #f2620f;
+    --line: #c9cfdf;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 820px; }
+  body {
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  body.ar { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; }
+  code { font-family: 'IBM Plex Mono', monospace; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+
+  /* The colour behind the native lane: glass needs something to bend. */
+  .field { position: absolute; inset: 0; pointer-events: none; }
+  .blob { position: absolute; border-radius: 48px; transform: rotate(-8deg); }
+  .b1 { width: 380px; height: 260px; background: linear-gradient(135deg, #ff5e62, #ff9966); top: 40px; inset-inline-end: 340px; }
+  .b2 { width: 340px; height: 300px; background: linear-gradient(135deg, #0061ff, #60efff); top: 120px; inset-inline-end: 40px; transform: rotate(10deg); }
+  .b3 { width: 300px; height: 220px; background: linear-gradient(135deg, #8e2de2, #da22ff); top: 470px; inset-inline-end: 120px; transform: rotate(-4deg); opacity: .55; }
+
+  .glass {
+    background: rgba(255, 255, 255, .58);
+    backdrop-filter: blur(26px) saturate(1.6);
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -18px rgba(18, 21, 40, .35);
+  }
+  .card { position: absolute; border-radius: 30px; padding: 26px 28px; }
+  h2 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .ar h2 { letter-spacing: 0; }
+  .sub { font-size: 19px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 62px; padding: 0 22px; border-radius: 18px; font-size: 21px;
+    background: #fff; border: 1.5px solid var(--line); margin-top: 14px; width: 100%;
+  }
+
+  .start  { inset-inline-start: 40px; top: 290px; width: 310px; }
+  .start .pill { font-size: 18px; padding: 0 10px; }
+  .widgets{ inset-inline-start: 420px; top: 210px; width: 380px; }
+  .native { inset-inline-start: 880px; top: 70px; width: 672px; }
+  .dart   { inset-inline-start: 880px; top: 470px; width: 672px; background: #fff7f1; border: 1.5px solid #f6c7a8; }
+  .native h2 { color: var(--blue); }
+  .dart h2 { color: var(--orange); }
+  .row { display: flex; gap: 16px; margin-top: 18px; }
+  .row .pill { flex-direction: column; height: auto; padding: 18px 12px; gap: 6px; margin: 0; }
+  .row .pill span { font-size: 17px; color: var(--muted); }
+  .chip { display: inline-block; font-size: 16px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+  .native .chip { background: #e3eeff; color: var(--blue); }
+  .dart .chip { background: #ffe6d6; color: var(--orange); }
+  .recipe { margin-top: 14px; font-size: 18px; color: var(--muted); line-height: 1.7; }
+  .recipe code { color: var(--ink); font-size: 18px; }
+
+  .channel {
+    position: absolute; inset-inline-start: 400px; inset-inline-end: 48px; bottom: 34px;
+    border-radius: 20px; padding: 16px 24px; font-size: 19px; background: #fff; border: 1.5px dashed var(--line);
+    color: var(--muted);
+  }
+  .channel code { color: var(--ink); }
+  svg.arrows { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+  <div class="field"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <svg class="arrows" width="1600" height="820" id="arrows"></svg>
+
+  <div class="card glass start">
+    <h2 data-en="App starts" data-ar="تشغيل التطبيق"></h2>
+    <p class="sub" data-en="Asks iOS once:&lt;br&gt;is glass available?" data-ar="يسأل iOS مرة واحدة:&lt;br&gt;هل الزجاج متاح؟"></p>
+    <div class="pill"><code>GlassSupport.probe()</code></div>
+  </div>
+
+  <div class="card glass widgets">
+    <h2 data-en="Your screens use two widgets" data-ar="شاشاتك تستخدم عنصرين فقط"></h2>
+    <p class="sub" data-en="They pick the right glass; screens never know which." data-ar="هما يختاران الزجاج المناسب، والشاشات لا تعرف أيّهما."></p>
+    <div class="pill"><code>GlassSurface</code></div>
+    <div class="pill"><code>GlassTabBar</code></div>
+  </div>
+
+  <div class="card glass native">
+    <span class="chip" data-en="iOS 26 and later" data-ar="iOS 26 فما فوق"></span>
+    <h2 data-en="Apple draws it: real UIKit views" data-ar="آبل ترسمه: واجهات UIKit حقيقية"></h2>
+    <p class="sub" data-en="Hosted inside Flutter with UiKitView. The glass bends the Flutter pixels under it." data-ar="داخل Flutter عبر UiKitView، والزجاج يكسر ضوء بكسلات Flutter التي تحته."></p>
+    <div class="row">
+      <div class="pill"><span data-en="panels" data-ar="اللوحات"></span><code>UIVisualEffectView</code><code>+&nbsp;UIGlassEffect</code></div>
+      <div class="pill"><span data-en="tab bar" data-ar="شريط التبويب"></span><code>UITabBar</code></div>
+    </div>
+  </div>
+
+  <div class="card dart">
+    <span class="chip" data-en="Android · web · iOS before 26" data-ar="أندرويد · ويب · iOS قبل 26"></span>
+    <h2 data-en="Flutter draws a look-alike" data-ar="Flutter يرسم بديلاً يشبهه"></h2>
+    <p class="recipe"><code>DartGlass</code> · <code>ClipRRect</code> + <code>BackdropFilter</code><br>
+      <span data-en="one blur per surface, light fill, painted rim, tight shadow" data-ar="ضبابية واحدة لكل سطح، تعبئة خفيفة، حافة مرسومة، ظل قريب"></span></p>
+  </div>
+
+  <div class="channel" data-en="Each native view has its own &lt;code&gt;MethodChannel&lt;/code&gt;: Dart sends &lt;code&gt;update&lt;/code&gt; and &lt;code&gt;setSelected&lt;/code&gt;, the tab bar answers &lt;code&gt;onSelected&lt;/code&gt;."
+       data-ar="لكل عنصر أصلي قناة &lt;code&gt;MethodChannel&lt;/code&gt; خاصة به: يرسل Dart &lt;code&gt;update&lt;/code&gt; و&lt;code&gt;setSelected&lt;/code&gt;، ويرد شريط التبويب بـ &lt;code&gt;onSelected&lt;/code&gt;."></div>
+
+<script>
+  const ar = location.hash === '#ar';
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.body.classList.toggle('ar', ar);
+  for (const el of document.querySelectorAll('[data-en]')) el.innerHTML = ar ? el.dataset.ar : el.dataset.en;
+
+  // Arrows drawn from the real box positions, so they follow the layout in both directions.
+  const svg = document.getElementById('arrows');
+  const box = (s) => document.querySelector(s).getBoundingClientRect();
+  function arrow(from, to, colour, fy = .5, ty = .5) {
+    const a = box(from), b = box(to);
+    const x1 = ar ? a.left : a.right, x2 = ar ? b.right : b.left;
+    const y1 = a.top + a.height * fy, y2 = b.top + b.height * ty;
+    const dx = (x2 - x1) * .5;
+    const id = 'h' + colour.slice(1);
+    if (!document.getElementById(id)) {
+      svg.insertAdjacentHTML('beforeend', `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colour}"/></marker></defs>`);
+    }
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x1} ${y1} C${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2 - (ar ? -6 : 6)} ${y2}" fill="none" stroke="${colour}" stroke-width="3" stroke-linecap="round" marker-end="url(#${id})"/>`);
+  }
+  document.fonts.ready.then(() => {
+    arrow('.start', '.widgets', '#8a90a6');
+    arrow('.widgets', '.native', '#0a6cff', .38, .55);
+    arrow('.widgets', '.dart', '#f2620f', .72, .5);
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>
