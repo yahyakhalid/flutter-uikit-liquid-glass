@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/packages/uikit_liquid_glass"><img alt="pub.dev: uikit_liquid_glass" src="https://img.shields.io/pub/v/uikit_liquid_glass.svg"></a>
   <a href="LICENSE"><img alt="الرخصة: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
   <img alt="Flutter 3.50" src="https://img.shields.io/badge/Flutter-3.50-02569B">
   <img alt="iOS 26 أو أحدث، والبناء بـ Xcode 26" src="https://img.shields.io/badge/iOS-26%2B%20%C2%B7%20Xcode%2026-000000">
   <img alt="زجاج أصلي: UIGlassEffect وUITabBar على iOS 26" src="https://img.shields.io/badge/glass-native%20UIGlassEffect%20%2B%20UITabBar-0A84FF">
-  <img alt="بلا مكتبة: قرابة 200 سطر Swift تملكها" src="https://img.shields.io/badge/package-none%20(~200%20lines%20of%20Swift)-8A2BE2">
   <img alt="شرح بالعربية والإنكليزية، ومجرَّب من اليمين لليسار" src="https://img.shields.io/badge/guide-English%20%2B%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%C2%B7%20RTL-E36209">
 </p>
 
@@ -17,9 +17,9 @@
 
 # زجاج iOS 26 الحقيقي في Flutter، من UIKit نفسه
 
-**ليس تقليداً مرسوماً بـ Dart: هذا `UIGlassEffect` و`UITabBar` من آبل نفسها، تستضيفهما داخل تطبيق Flutter بملف Swift واحد ومن دون أي مكتبة. وبديل مكتوب بـ Dart يحفظ التصميم نفسه على أندرويد والويب وأجهزة الآيفون الأقدم.**
+**ليس تقليداً مرسوماً بـ Dart: هذا `UIGlassEffect` و`UITabBar` من آبل نفسها، تستضيفهما داخل تطبيق Flutter. استخدم المكتبة الصغيرة، أو انسخ ملف Swift واحداً وامتلكه. وبديل مكتوب بـ Dart يحفظ التصميم نفسه على أندرويد والويب وأجهزة الآيفون الأقدم.**
 
-Flutter يرسم كل بكسل بنفسه، لذلك لا يستطيع أن *يرسم* مادة آبل الجديدة. لكنه يستطيع أن **يستضيف واجهات آبل نفسها** داخل شاشة Flutter، وهذه هي الفكرة كلها: `UIVisualEffectView` مع `UIGlassEffect` للّوحات، و`UITabBar` عادي لشريط التبويب. يرسم iOS 26 هذا الشريط من تلقاء نفسه شريطاً زجاجياً عائماً، بعدسة آبل وارتفاعها عند الضغط وحركتها النابضة. هذا المستودع تطبيق صغير كامل يطبّق ذلك، وهذه الصفحة تشرح كل قطعة فيه.
+Flutter يرسم كل بكسل بنفسه، لذلك لا يستطيع أن *يرسم* مادة آبل الجديدة. لكنه يستطيع أن **يستضيف واجهات آبل نفسها** داخل شاشة Flutter، وهذه هي الفكرة كلها: `UIVisualEffectView` مع `UIGlassEffect` للّوحات، و`UITabBar` عادي لشريط التبويب. يرسم iOS 26 هذا الشريط من تلقاء نفسه شريطاً زجاجياً عائماً، بعدسة آبل وارتفاعها عند الضغط وحركتها النابضة. هذا المستودع هو مكتبة `uikit_liquid_glass` ومعها تطبيق تجريبي كامل، وهذه الصفحة تشرح كل قطعة فيه.
 
 <table>
   <tr>

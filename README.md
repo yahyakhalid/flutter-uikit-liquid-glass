@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/packages/uikit_liquid_glass"><img alt="pub.dev: uikit_liquid_glass" src="https://img.shields.io/pub/v/uikit_liquid_glass.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
   <img alt="Flutter 3.50" src="https://img.shields.io/badge/Flutter-3.50-02569B">
   <img alt="iOS 26 or later, built with Xcode 26" src="https://img.shields.io/badge/iOS-26%2B%20%C2%B7%20Xcode%2026-000000">
   <img alt="Native UIGlassEffect and UITabBar on iOS 26" src="https://img.shields.io/badge/glass-native%20UIGlassEffect%20%2B%20UITabBar-0A84FF">
-  <img alt="No package: about 200 lines of Swift you own" src="https://img.shields.io/badge/package-none%20(~200%20lines%20of%20Swift)-8A2BE2">
   <img alt="Guide in Arabic and English, tested right-to-left" src="https://img.shields.io/badge/guide-English%20%2B%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%C2%B7%20RTL-E36209">
 </p>
 
@@ -15,9 +15,9 @@
 
 # Real iOS 26 Liquid Glass in Flutter, from Apple's own UIKit
 
-**Not a look-alike drawn in Dart: Apple's actual `UIGlassEffect` and `UITabBar`, hosted inside your Flutter app with one Swift file and no package. A Dart fallback keeps the same design on Android, the web and older iPhones.**
+**Not a look-alike drawn in Dart: Apple's actual `UIGlassEffect` and `UITabBar`, hosted inside your Flutter app. Use the small package, or copy one Swift file and own it. A Dart fallback keeps the same design on Android, the web and older iPhones.**
 
-Flutter draws every pixel itself, so it cannot *draw* Apple's new material. It can, however, **host Apple's own views** inside the Flutter screen. That is the whole trick: a `UIVisualEffectView` with `UIGlassEffect` for panels, and a plain `UITabBar` for the tab bar, which iOS 26 already draws as the floating glass bar with Apple's lens, press-lift and spring. This repository is a small, complete app that does it, and this page explains every piece.
+Flutter draws every pixel itself, so it cannot *draw* Apple's new material. It can, however, **host Apple's own views** inside the Flutter screen. That is the whole trick: a `UIVisualEffectView` with `UIGlassEffect` for panels, and a plain `UITabBar` for the tab bar, which iOS 26 already draws as the floating glass bar with Apple's lens, press-lift and spring. This repository is the `uikit_liquid_glass` package, a complete demo app, and this page explains every piece.
 
 <table>
   <tr>
