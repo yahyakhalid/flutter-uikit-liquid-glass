@@ -12,7 +12,5 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    // Our own platform views and the "is native glass available?" probe.
-    LiquidGlass.register(with: engineBridge.pluginRegistry)
   }
 }

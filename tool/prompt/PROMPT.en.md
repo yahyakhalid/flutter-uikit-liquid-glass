@@ -6,6 +6,10 @@ It was written for Flutter 3.27 or later. Native glass needs Xcode 26 to build a
 
 ---
 
+## Fastest route: the package
+
+If the user is fine with a dependency, use the package instead of copying code: run `flutter pub add uikit_liquid_glass`, import `package:uikit_liquid_glass/uikit_liquid_glass.dart`, then do Step 4 (probe), Step 5 (use it) and Step 7 (checks) below. Skip Steps 1 to 3: the package registers its native code itself. Follow the manual steps only if the user wants no dependency.
+
 ## Task
 
 Add Apple's **Liquid Glass** (iOS 26) to this Flutter app, with no third-party package:
@@ -38,7 +42,7 @@ Do not change the app's minimum iOS version. The code below runs on any iOS vers
 Add this Swift code to the **Runner** target. Pick one. **If you can't build the iOS app yourself to check, use the first route**: a hand-edited `project.pbxproj` that nobody builds can break the project silently.
 
 - **Simplest, no Xcode project edit:** paste the block at the end of `ios/Runner/AppDelegate.swift`, after the `AppDelegate` class. Leave out its first two lines (`import Flutter`, `import UIKit`): `AppDelegate.swift` already has them. A duplicate would be harmless, but it's untidy.
-- **Cleaner:** create `ios/Runner/LiquidGlass.swift` with the whole block, then add it to the Runner target. Either tell the user to drag it into Runner in Xcode, or edit `ios/Runner.xcodeproj/project.pbxproj` yourself. A file that is not in the target compiles silently into nothing, and the app crashes looking for `LiquidGlass`. The pbxproj edit is four entries, copied from the existing `AppDelegate.swift` entries, each with a new unique 24-hex-digit ID:
+- **Cleaner:** create `ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift` with the whole block, then add it to the Runner target. Either tell the user to drag it into Runner in Xcode, or edit `ios/Runner.xcodeproj/project.pbxproj` yourself. A file that is not in the target compiles silently into nothing, and the app crashes looking for `LiquidGlass`. The pbxproj edit is four entries, copied from the existing `AppDelegate.swift` entries, each with a new unique 24-hex-digit ID:
   - a `PBXBuildFile`;
   - a `PBXFileReference`;
   - a child in the Runner `PBXGroup`;
@@ -46,7 +50,7 @@ Add this Swift code to the **Runner** target. Pick one. **If you can't build the
 
   If the project uses Xcode 16 synchronized folders (`PBXFileSystemSynchronizedRootGroup` in the pbxproj), there are no such entries: putting the file in `ios/Runner/` is enough.
 
-{{FILE:ios/Runner/LiquidGlass.swift}}
+{{FILE:ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift}}
 
 **If it does not compile** with your Xcode 26 SDK:
 
@@ -86,21 +90,21 @@ Nothing is needed in `Info.plist` or the `Podfile`, and nothing to install.
 
 Create all four files exactly as written. They import only `package:flutter/...`, so they work with any design system (Material, Cupertino, your own). Create `glass_surface.dart` even if the app has nothing to put on glass yet: it costs nothing unused, and it's there when the design needs it.
 
-`lib/glass/glass_support.dart`:
+`lib/src/glass_support.dart`:
 
-{{FILE:lib/glass/glass_support.dart}}
+{{FILE:lib/src/glass_support.dart}}
 
-`lib/glass/dart_glass.dart`:
+`lib/src/dart_glass.dart`:
 
-{{FILE:lib/glass/dart_glass.dart}}
+{{FILE:lib/src/dart_glass.dart}}
 
-`lib/glass/glass_surface.dart`:
+`lib/src/glass_surface.dart`:
 
-{{FILE:lib/glass/glass_surface.dart}}
+{{FILE:lib/src/glass_surface.dart}}
 
-`lib/glass/glass_tab_bar.dart`:
+`lib/src/glass_tab_bar.dart`:
 
-{{FILE:lib/glass/glass_tab_bar.dart}}
+{{FILE:lib/src/glass_tab_bar.dart}}
 
 ## Step 4: ask once, before the first frame
 

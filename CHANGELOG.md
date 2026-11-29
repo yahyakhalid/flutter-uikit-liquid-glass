@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.0.0
+## 0.1.0
 
-- Native glass on iOS 26 through two platform views: `UIVisualEffectView` + `UIGlassEffect` (panels and capsules) and a real `UITabBar` (the floating glass tab bar).
-- A Dart fallback (`BackdropFilter`) for Android, the web and iOS before 26, behind the same two widgets: `GlassSurface` and `GlassTabBar`.
-- Right-to-left support, and light/dark that follows the app's theme rather than the system.
-- A demo app in English and Arabic: gallery, playground, and a native-vs-Dart comparison.
-- A guide in English and Arabic, and a ready-made prompt for AI coding agents (`PROMPT.md`, `PROMPT.ar.md`).
+- First release as a package: `flutter pub add uikit_liquid_glass`.
+- `GlassTabBar`: a real `UITabBar` on iOS 26+ (Apple's floating glass bar, lens and spring), and a Dart bar elsewhere. Supports selected icons, right-to-left, and light/dark from your theme.
+- `GlassSurface`: `UIVisualEffectView` + `UIGlassEffect` on iOS 26+ (regular/clear, tint, interactive, capsule or corner radius), and `DartGlass` elsewhere.
+- `GlassSupport.probe()`: one check at startup for native glass.
+- Native views only receive updates when something they show has changed.
+- A demo app (`example/`), a guide in English and Arabic, and a ready-made prompt for AI coding agents.

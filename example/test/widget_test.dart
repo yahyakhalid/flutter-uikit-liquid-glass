@@ -4,11 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:liquid_glass_demo/glass/dart_glass.dart';
-import 'package:liquid_glass_demo/glass/glass_support.dart';
-import 'package:liquid_glass_demo/glass/glass_tab_bar.dart';
-import 'package:liquid_glass_demo/demo/backdrop.dart';
-import 'package:liquid_glass_demo/main.dart';
+import 'package:uikit_liquid_glass_example/demo/backdrop.dart';
+import 'package:uikit_liquid_glass_example/main.dart';
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
 
 void main() {
   setUp(() => GlassSupport.debugNative = false);

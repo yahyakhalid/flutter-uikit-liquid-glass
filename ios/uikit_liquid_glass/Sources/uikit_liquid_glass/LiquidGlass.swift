@@ -1,4 +1,8 @@
-// Apple's Liquid Glass inside a Flutter app, by hand (no package).
+// Apple's Liquid Glass inside a Flutter app.
+//
+// This one file works two ways:
+//   * in the uikit_liquid_glass package (LiquidGlassPlugin calls `LiquidGlass.register(registrar:)`), or
+//   * pasted into your own ios/Runner, without the package (AppDelegate calls `LiquidGlass.register(with:)`).
 //
 // Three things live here:
 //   1. A capability probe ("liquid_glass/support") so Dart asks once: "is native glass available?"
@@ -12,8 +16,13 @@ import Flutter
 import UIKit
 
 enum LiquidGlass {
+  /// Without the package: call from your AppDelegate, next to GeneratedPluginRegistrant.
   static func register(with registry: FlutterPluginRegistry) {
     guard let registrar = registry.registrar(forPlugin: "LiquidGlass") else { return }
+    register(registrar: registrar)
+  }
+
+  static func register(registrar: FlutterPluginRegistrar) {
     let messenger = registrar.messenger()
 
     registrar.register(GlassSurfaceFactory(messenger: messenger), withId: "liquid_glass/surface")

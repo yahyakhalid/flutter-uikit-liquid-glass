@@ -1,0 +1,15 @@
+# Not needed by package users (and keeps the download small).
+doc/media/
+doc/images/*.gif
+doc/images/how-it-works*.png
+doc/images/cover-ar.png
+doc/images/social-preview.png
+doc/images/shot-gallery-*.png
+doc/images/shot-compare-en.png
+doc/images/shot-ios18-fallback.png
+doc/images/shot-playground-en.png
+tool/
+build/
+example/build/
+example/.dart_tool/
+CLAUDE.md

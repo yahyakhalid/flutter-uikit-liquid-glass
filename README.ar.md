@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src="docs/images/cover-ar.png" alt="تطبيق Flutter على iOS 26 فيه شريط تبويب ولوحات من زجاج آبل السائل الأصلي فوق مربعات ملوّنة" width="100%">
+  <img src="doc/images/cover-ar.png" alt="تطبيق Flutter على iOS 26 فيه شريط تبويب ولوحات من زجاج آبل السائل الأصلي فوق مربعات ملوّنة" width="100%">
 </p>
 
 <p align="center">
@@ -23,9 +23,9 @@ Flutter يرسم كل بكسل بنفسه، لذلك لا يستطيع أن *ي�
 
 <table>
   <tr>
-    <td><img src="docs/images/shot-gallery-ar.png" alt="صفحة المعرض بالعربية: مربعات ملوّنة تحت شريط علوي وشريط تبويب من زجاج آبل الأصلي"></td>
-    <td><img src="docs/images/shot-drag-tabbar.png" alt="إصبع يسحب على شريط التبويب الأصلي: عدسة آبل ترتفع وتكبّر التبويب الذي تحتها"></td>
-    <td><img src="docs/images/shot-playground-ar-dark.png" alt="صفحة التجربة بالعربية والوضع الداكن: زجاج أصلي شفاف، والتبويبات من اليمين لليسار"></td>
+    <td><img src="doc/images/shot-gallery-ar.png" alt="صفحة المعرض بالعربية: مربعات ملوّنة تحت شريط علوي وشريط تبويب من زجاج آبل الأصلي"></td>
+    <td><img src="doc/images/shot-drag-tabbar.png" alt="إصبع يسحب على شريط التبويب الأصلي: عدسة آبل ترتفع وتكبّر التبويب الذي تحتها"></td>
+    <td><img src="doc/images/shot-playground-ar-dark.png" alt="صفحة التجربة بالعربية والوضع الداكن: زجاج أصلي شفاف، والتبويبات من اليمين لليسار"></td>
   </tr>
   <tr>
     <td align="center">بالعربية، من اليمين لليسار</td>
@@ -34,12 +34,13 @@ Flutter يرسم كل بكسل بنفسه، لذلك لا يستطيع أن *ي�
   </tr>
 </table>
 
-<p align="center"><img src="docs/images/tour-ar.gif" alt="جولة 14 ثانية: المعرض يمر تحت الزجاج الأصلي، ثم صفحة التجربة والمقارنة" width="320"></p>
+<p align="center"><img src="doc/images/tour-ar.gif" alt="جولة 14 ثانية: المعرض يمر تحت الزجاج الأصلي، ثم صفحة التجربة والمقارنة" width="320"></p>
 
-<p align="center"><sub>اللقطات والتسجيل من محاكي iPhone 17 Pro Max على iOS 26.5، والبناء بـ Xcode 26.5 وFlutter 3.50. التسجيلات الكاملة: <a href="docs/media/raw/tour-ar-dark-sim.mp4">عربي، داكن</a> · <a href="docs/media/raw/tour-en-light-sim.mp4">إنكليزي، فاتح</a>.</sub></p>
+<p align="center"><sub>اللقطات والتسجيل من محاكي iPhone 17 Pro Max على iOS 26.5، والبناء بـ Xcode 26.5 وFlutter 3.50. التسجيلات الكاملة: <a href="doc/media/raw/tour-ar-dark-sim.mp4">عربي، داكن</a> · <a href="doc/media/raw/tour-en-light-sim.mp4">إنكليزي، فاتح</a>.</sub></p>
 
 ## المحتويات
 
+- [التنصيب](#التنصيب)
 - [استخدمه مع الذكاء الاصطناعي](#استخدمه-مع-الذكاء-الاصطناعي)
 - [هل تستخدم مكتبة بدل هذا؟](#هل-تستخدم-مكتبة-بدل-هذا)
 - [كيف يعمل](#كيف-يعمل)
@@ -49,6 +50,39 @@ Flutter يرسم كل بكسل بنفسه، لذلك لا يستطيع أن *ي�
 - [شغّل التطبيق](#شغّل-التطبيق)
 - [الاختبارات](#الاختبارات)
 - [ترتيب الملفات](#ترتيب-الملفات)
+
+## التنصيب
+
+<div dir="ltr">
+
+```bash
+flutter pub add uikit_liquid_glass
+```
+
+```dart
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GlassSupport.probe(); // once: is Apple's glass available here?
+  runApp(const MyApp());
+}
+
+// Anywhere in your UI:
+GlassTabBar(
+  tabs: const [
+    GlassTab(label: 'الرئيسية', symbol: 'house', icon: Icons.home_rounded),
+    GlassTab(label: 'الإعدادات', symbol: 'gearshape', icon: Icons.settings_rounded),
+  ],
+  selected: index,
+  onSelected: (i) => setState(() => index = i),
+  brightness: Theme.of(context).brightness,
+)
+```
+
+</div>
+
+على iOS 26 هذا هو `UITabBar` من آبل نفسها، وعلى أندرويد والويب والآيفونات الأقدم هو بديل Dart. وإذا تفضّل تطبيقاً بلا اعتماديات، فكل ما يلي يشرح كيف تنسخ الـ 200 سطر إلى تطبيقك بنفسك.
 
 ## استخدمه مع الذكاء الاصطناعي
 
@@ -72,14 +106,14 @@ Follow the instructions in https://github.com/yahyakhalid/flutter-uikit-liquid-g
 | --- | --- |
 | عناصر آبل الأصلية، ويصونها غيرك | [`cupertino_native_better`](https://pub.dev/packages/cupertino_native_better)، [`native_liquid_glass`](https://pub.dev/packages/native_liquid_glass)، [`ios_liquid_glass`](https://pub.dev/packages/ios_liquid_glass)، [`real_liquid_glass`](https://pub.dev/packages/real_liquid_glass)، [`prism_glass`](https://pub.dev/packages/prism_glass) |
 | شكل زجاج واحد على كل المنصات، يرسمه shader | [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets)، [`liquid_glass_easy`](https://pub.dev/packages/liquid_glass_easy)، [`liquid_glass_renderer`](https://pub.dev/packages/liquid_glass_renderer) |
-| أن تفهم الطريقة وتملك الـ 200 سطر داخل تطبيقك | **هذا المستودع** |
+| أن تفهم الطريقة وتملك الـ 200 سطر داخل تطبيقك، أو مكتبة صغيرة تعمل هذا فقط | **هذا المستودع** (`uikit_liquid_glass`) |
 
 امتلاك الكود يفيدك حين تحتاج شيئاً لا تعطيه المكتبة: معاملات إنشاء خاصة بك، أو دعم الكتابة من اليمين لليسار، أو وضع فاتح وداكن يتبع *ثيم تطبيقك* لا إعداد النظام. ويفيدك أيضاً حين لا تريد إضافة اعتمادية أصلية من أجل شريط تبويب واحد.
 
 ## كيف يعمل
 
 <p align="center">
-  <img src="docs/images/how-it-works-ar.png" alt="مخطط: عند التشغيل يسأل Dart الجزء الأصلي هل زجاج iOS 26 موجود. إذا نعم، يبني GlassSurface وGlassTabBar عنصر UiKitView يحمل UIVisualEffectView مع UIGlassEffect أو UITabBar. وإذا لا، يبنيان DartGlass مع BackdropFilter. ولكل عنصر أصلي قناة MethodChannel خاصة به." width="100%">
+  <img src="doc/images/how-it-works-ar.png" alt="مخطط: عند التشغيل يسأل Dart الجزء الأصلي هل زجاج iOS 26 موجود. إذا نعم، يبني GlassSurface وGlassTabBar عنصر UiKitView يحمل UIVisualEffectView مع UIGlassEffect أو UITabBar. وإذا لا، يبنيان DartGlass مع BackdropFilter. ولكل عنصر أصلي قناة MethodChannel خاصة به." width="100%">
 </p>
 
 1. **فحص واحد وقرار واحد.** عند التشغيل يسأل Dart الجزء الأصلي مرة واحدة: «هل زجاج iOS 26 متاح؟». `Platform.isIOS` وحده لا يكفي، لأن `UITabBar` قبل iOS 26 يرسم الشريط القديم غير الشفاف، و`UIGlassEffect` غير موجود أصلاً.
@@ -99,7 +133,7 @@ Follow the instructions in https://github.com/yahyakhalid/flutter-uikit-liquid-g
 <div dir="ltr">
 
 ```swift
-// ios/Runner/LiquidGlass.swift
+// ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift
 let channel = FlutterMethodChannel(name: "liquid_glass/support", binaryMessenger: messenger)
 channel.setMethodCallHandler { call, result in
   guard call.method == "isSupported" else { return result(FlutterMethodNotImplemented) }
@@ -108,7 +142,7 @@ channel.setMethodCallHandler { call, result in
 ```
 
 ```dart
-// lib/glass/glass_support.dart
+// lib/src/glass_support.dart
 static Future<void> probe() async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
   try {
@@ -151,7 +185,7 @@ final class GlassSurfaceView: NSObject, FlutterPlatformView {
 
 </div>
 
-خيارات `UIGlassEffect` قليلة: النوع (`.regular` أو `.clear`)، واللون `tintColor`، و`isInteractive` (ارتفاع الزجاج وتمدّده عند الضغط كما تفعل آبل). الملف الكامل هنا: [`ios/Runner/LiquidGlass.swift`](ios/Runner/LiquidGlass.swift).
+خيارات `UIGlassEffect` قليلة: النوع (`.regular` أو `.clear`)، واللون `tintColor`، و`isInteractive` (ارتفاع الزجاج وتمدّده عند الضغط كما تفعل آبل). الملف الكامل هنا: [`ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift`](ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift).
 
 ### 3. سجّله
 
@@ -237,7 +271,7 @@ SizedBox(
 
 ### 6. بديل Dart
 
-أندرويد والويب وiOS قبل 26 يحصلون على [`DartGlass`](lib/glass/dart_glass.dart). ليس زجاج آبل (لا عدسة ولا انكسار)، لكنه قريب بما يكفي لتبقى الواجهة بتصميم واحد.
+أندرويد والويب وiOS قبل 26 يحصلون على [`DartGlass`](lib/src/dart_glass.dart). ليس زجاج آبل (لا عدسة ولا انكسار)، لكنه قريب بما يكفي لتبقى الواجهة بتصميم واحد.
 
 - ضبابية `BackdropFilter` **واحدة** لكل سطح زجاجي، لا واحدة لكل عنصر، داخل `ClipRRect` و`RepaintBoundary`.
 - تعبئة نصف شفافة بتدرّج خفيف من الأعلى للأسفل.
@@ -275,7 +309,7 @@ tabBar.semanticContentAttribute = rtl ? .forceRightToLeft : .forceLeftToRight
 
 ```bash
 git clone https://github.com/yahyakhalid/flutter-uikit-liquid-glass.git
-cd flutter-uikit-liquid-glass
+cd flutter-uikit-liquid-glass/example
 flutter run    # an iOS 26 simulator shows native glass; Android shows the Dart fallback
 ```
 
@@ -304,7 +338,7 @@ flutter test
 
 </div>
 
-اختبارات الـ widgets تغطي جهة Dart: البديل، وتبديل التبويبات، والعربية من اليمين لليسار، وخروج آخر عنصر من تحت الشريط، واختيار العنصر الأصلي على iOS 26. ملف Swift يُبنى كما هو بـ Xcode 26.5، والعناصر الأصلية فُحصت على محاكي iOS 26.5. وعلى محاكي iOS 18.6 يفتح التطبيق بشريط Dart ([لقطة](docs/images/shot-ios18-fallback.png)). أما المسار الأصلي فيغطيه اختبار تكامل (integration test) يُشغَّل على محاكٍ أو جهاز عليه iOS 26:
+اختبارات الـ widgets تغطي جهة Dart: البديل، وتبديل التبويبات، والعربية من اليمين لليسار، وخروج آخر عنصر من تحت الشريط، واختيار العنصر الأصلي على iOS 26. ملف Swift يُبنى كما هو بـ Xcode 26.5، والعناصر الأصلية فُحصت على محاكي iOS 26.5. وعلى محاكي iOS 18.6 يفتح التطبيق بشريط Dart ([لقطة](doc/images/shot-ios18-fallback.png)). أما المسار الأصلي فيغطيه اختبار تكامل (integration test) يُشغَّل على محاكٍ أو جهاز عليه iOS 26:
 
 <div dir="ltr">
 
@@ -319,20 +353,20 @@ flutter test integration_test -d <device id>
 <div dir="ltr">
 
 ```text
-lib/glass/glass_support.dart   the one-time probe
-lib/glass/glass_surface.dart   GlassSurface: UIGlassEffect, or the Dart glass
-lib/glass/glass_tab_bar.dart   GlassTabBar: UITabBar, or a Dart bar
-lib/glass/dart_glass.dart      the Dart fallback
-ios/Runner/LiquidGlass.swift   every native piece, in one file
-lib/demo/                      the demo app (pages, colours, strings)
-integration_test/              the native path, run on an iOS 26 simulator or device
+lib/src/glass_support.dart   the one-time probe
+lib/src/glass_surface.dart   GlassSurface: UIGlassEffect, or the Dart glass
+lib/src/glass_tab_bar.dart   GlassTabBar: UITabBar, or a Dart bar
+lib/src/dart_glass.dart      the Dart fallback
+ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift   every native piece, in one file
+example/                       the demo app (pages, colours, strings)
+example/integration_test/      the native path, run on an iOS 26 simulator or device
 PROMPT.md, PROMPT.ar.md        the ready-made prompt for AI agents (built by tool/build_prompt.py)
 AGENTS.md                      notes for agents working on this repository
 ```
 
 </div>
 
-لتستخدمه في تطبيقك: انسخ `lib/glass/` و`ios/Runner/LiquidGlass.swift`، وأضف ملف Swift إلى هدف Runner في Xcode، ثم أضف سطر `LiquidGlass.register` إلى `AppDelegate`.
+لتستخدمه بلا المكتبة: انسخ `lib/src/` و`ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift`، والصق ملف Swift في هدف Runner (أو في آخر `AppDelegate.swift`)، ثم أضف سطر `LiquidGlass.register` إلى `AppDelegate`.
 
 ## الرخصة
 

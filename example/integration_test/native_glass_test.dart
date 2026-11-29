@@ -7,9 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:liquid_glass_demo/glass/dart_glass.dart';
-import 'package:liquid_glass_demo/glass/glass_support.dart';
-import 'package:liquid_glass_demo/main.dart';
+import 'package:uikit_liquid_glass_example/main.dart';
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

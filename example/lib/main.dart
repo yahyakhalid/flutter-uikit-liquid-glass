@@ -5,9 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'demo/pages.dart';
 import 'demo/palette.dart';
 import 'demo/strings.dart';
-import 'glass/glass_support.dart';
-import 'glass/glass_surface.dart';
-import 'glass/glass_tab_bar.dart';
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
 
 // Optional start state, so screenshots and recordings are repeatable:
 //   flutter run --dart-define=LANG=ar --dart-define=THEME=dark --dart-define=TAB=1 --dart-define=AUTOPLAY=true

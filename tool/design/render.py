@@ -1,4 +1,4 @@
-"""Renders the HTML designs in tool/design/ to PNGs in docs/images/ with headless Chrome.
+"""Renders the HTML designs in tool/design/ to PNGs in doc/images/ with headless Chrome.
 
     python tool/design/render.py            # diagrams (and the covers, once the iPhone shots exist)
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "tool" / "design"
-OUT = ROOT / "docs" / "images"
+OUT = ROOT / "doc" / "images"
 
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -44,7 +44,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     shot("diagram.html", "", "how-it-works.png", 1600, 820)
     shot("diagram.html", "ar", "how-it-works-ar.png", 1600, 820)
-    if (ROOT / "docs" / "media" / "raw").exists() and (DESIGN / "cover.html").exists():
+    if (ROOT / "doc" / "media" / "raw").exists() and (DESIGN / "cover.html").exists():
         for frag, out in (("", "cover.png"), ("ar", "cover-ar.png"), ("social", "social-preview.png")):
             shot("cover.html", frag, out, 1280, 640, 2 if frag != "social" else 1)
 

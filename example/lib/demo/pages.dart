@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../glass/glass_support.dart';
-import '../glass/glass_surface.dart';
 import 'backdrop.dart';
 import 'palette.dart';
 import 'strings.dart';
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
 
 /// Insets the pages leave free for the floating header (top) and the glass tab bar (bottom).
 class Chrome {

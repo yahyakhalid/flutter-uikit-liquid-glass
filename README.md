@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/cover.png" alt="A Flutter app on iOS 26 with Apple's own Liquid Glass tab bar and glass panels over bright colour tiles" width="100%">
+  <img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/cover.png" alt="A Flutter app on iOS 26 with Apple's own Liquid Glass tab bar and glass panels over bright colour tiles" width="100%">
 </p>
 
 <p align="center">
@@ -21,9 +21,9 @@ Flutter draws every pixel itself, so it cannot *draw* Apple's new material. It c
 
 <table>
   <tr>
-    <td><img src="docs/images/shot-gallery-en.png" alt="Gallery page in English: colour tiles under a native glass header and a native glass tab bar"></td>
-    <td><img src="docs/images/shot-drag-tabbar.png" alt="A finger dragging along the native tab bar: Apple's lens lifts and magnifies the tab under it"></td>
-    <td><img src="docs/images/shot-playground-ar-dark.png" alt="The playground in Arabic and dark mode: native clear glass, tabs ordered right to left"></td>
+    <td><img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/shot-gallery-en.png" alt="Gallery page in English: colour tiles under a native glass header and a native glass tab bar"></td>
+    <td><img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/shot-drag-tabbar.png" alt="A finger dragging along the native tab bar: Apple's lens lifts and magnifies the tab under it"></td>
+    <td><img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/shot-playground-ar-dark.png" alt="The playground in Arabic and dark mode: native clear glass, tabs ordered right to left"></td>
   </tr>
   <tr>
     <td align="center">Native tab bar over Flutter content</td>
@@ -32,12 +32,13 @@ Flutter draws every pixel itself, so it cannot *draw* Apple's new material. It c
   </tr>
 </table>
 
-<p align="center"><img src="docs/images/tour-en.gif" alt="A 14-second tour: the gallery scrolls under the native glass, then the playground and the comparison" width="320"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/tour-en.gif" alt="A 14-second tour: the gallery scrolls under the native glass, then the playground and the comparison" width="320"></p>
 
-<p align="center"><sub>Screenshots and recording: iPhone 17 Pro Max simulator, iOS 26.5, built with Xcode 26.5 and Flutter 3.50. Full recordings: <a href="docs/media/raw/tour-en-light-sim.mp4">English, light</a> · <a href="docs/media/raw/tour-ar-dark-sim.mp4">Arabic, dark</a>.</sub></p>
+<p align="center"><sub>Screenshots and recording: iPhone 17 Pro Max simulator, iOS 26.5, built with Xcode 26.5 and Flutter 3.50. Full recordings: <a href="doc/media/raw/tour-en-light-sim.mp4">English, light</a> · <a href="doc/media/raw/tour-ar-dark-sim.mp4">Arabic, dark</a>.</sub></p>
 
 ## Contents
 
+- [Install](#install)
 - [Use it with an AI agent](#use-it-with-an-ai-agent)
 - [Should you use a package instead?](#should-you-use-a-package-instead)
 - [How it works](#how-it-works)
@@ -47,6 +48,35 @@ Flutter draws every pixel itself, so it cannot *draw* Apple's new material. It c
 - [Run the demo](#run-the-demo)
 - [Testing](#testing)
 - [Project layout](#project-layout)
+
+## Install
+
+```bash
+flutter pub add uikit_liquid_glass
+```
+
+```dart
+import 'package:uikit_liquid_glass/uikit_liquid_glass.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GlassSupport.probe(); // once: is Apple's glass available here?
+  runApp(const MyApp());
+}
+
+// Anywhere in your UI:
+GlassTabBar(
+  tabs: const [
+    GlassTab(label: 'Home', symbol: 'house', icon: Icons.home_rounded),
+    GlassTab(label: 'Settings', symbol: 'gearshape', icon: Icons.settings_rounded),
+  ],
+  selected: index,
+  onSelected: (i) => setState(() => index = i),
+  brightness: Theme.of(context).brightness,
+)
+```
+
+On iOS 26 that is Apple's own `UITabBar`; on Android, the web and older iPhones it is the Dart fallback. Prefer no dependency? Everything below explains how to copy the ~200 lines into your own app instead.
 
 ## Use it with an AI agent
 
@@ -66,14 +96,14 @@ Maybe. Several good ones exist, and this guide does not claim to be the first. P
 | --- | --- |
 | Apple's native controls, maintained for you | [`cupertino_native_better`](https://pub.dev/packages/cupertino_native_better), [`native_liquid_glass`](https://pub.dev/packages/native_liquid_glass), [`ios_liquid_glass`](https://pub.dev/packages/ios_liquid_glass), [`real_liquid_glass`](https://pub.dev/packages/real_liquid_glass), [`prism_glass`](https://pub.dev/packages/prism_glass) |
 | The same glass look on every platform, drawn by a shader | [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets), [`liquid_glass_easy`](https://pub.dev/packages/liquid_glass_easy), [`liquid_glass_renderer`](https://pub.dev/packages/liquid_glass_renderer) |
-| To understand it, and own the ~200 lines in your app | **this repository** |
+| To understand it, and own the ~200 lines in your app, or a small package that does just this | **this repository** (`uikit_liquid_glass`) |
 
 Owning the code matters when you need something a package does not expose (your own creation parameters, right-to-left, light/dark that follows *your* theme rather than the system), or when you would rather not add a native dependency for one tab bar.
 
 ## How it works
 
 <p align="center">
-  <img src="docs/images/how-it-works.png" alt="Diagram: at startup Dart asks the native side whether iOS 26 glass exists. If yes, GlassSurface and GlassTabBar build a UiKitView that hosts UIVisualEffectView with UIGlassEffect, or UITabBar. If no, they build DartGlass with BackdropFilter. Each native view has its own MethodChannel." width="100%">
+  <img src="https://raw.githubusercontent.com/yahyakhalid/flutter-uikit-liquid-glass/main/doc/images/how-it-works.png" alt="Diagram: at startup Dart asks the native side whether iOS 26 glass exists. If yes, GlassSurface and GlassTabBar build a UiKitView that hosts UIVisualEffectView with UIGlassEffect, or UITabBar. If no, they build DartGlass with BackdropFilter. Each native view has its own MethodChannel." width="100%">
 </p>
 
 1. **One probe, one decision.** At startup Dart asks the native side once: "is iOS 26 glass available?" `Platform.isIOS` is not enough: below iOS 26 a `UITabBar` draws the old opaque bar and `UIGlassEffect` does not exist.
@@ -91,7 +121,7 @@ Owning the code matters when you need something a package does not expose (your 
 ### 1. Ask once whether native glass exists
 
 ```swift
-// ios/Runner/LiquidGlass.swift
+// ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift
 let channel = FlutterMethodChannel(name: "liquid_glass/support", binaryMessenger: messenger)
 channel.setMethodCallHandler { call, result in
   guard call.method == "isSupported" else { return result(FlutterMethodNotImplemented) }
@@ -100,7 +130,7 @@ channel.setMethodCallHandler { call, result in
 ```
 
 ```dart
-// lib/glass/glass_support.dart
+// lib/src/glass_support.dart
 static Future<void> probe() async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
   try {
@@ -137,7 +167,7 @@ final class GlassSurfaceView: NSObject, FlutterPlatformView {
 }
 ```
 
-`UIGlassEffect` has few switches: a style (`.regular` or `.clear`), a `tintColor`, and `isInteractive` (Apple's press-lift and stretch). The full file is [`ios/Runner/LiquidGlass.swift`](ios/Runner/LiquidGlass.swift).
+`UIGlassEffect` has few switches: a style (`.regular` or `.clear`), a `tintColor`, and `isInteractive` (Apple's press-lift and stretch). The full file is [`ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift`](ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift).
 
 ### 3. Register it
 
@@ -209,7 +239,7 @@ UIKit draws the glass rim and the lifted lens a few points *outside* the bar. Fl
 
 ### 6. The Dart fallback
 
-Android, the web and iOS before 26 get [`DartGlass`](lib/glass/dart_glass.dart). It is not Apple's glass (no lens, no refraction), but it is close enough to keep one design.
+Android, the web and iOS before 26 get [`DartGlass`](lib/src/dart_glass.dart). It is not Apple's glass (no lens, no refraction), but it is close enough to keep one design.
 
 - **One** `BackdropFilter` blur per glass surface, never one per item, inside a `ClipRRect` and a `RepaintBoundary`.
 - A semi-opaque fill with a faint top-to-bottom gradient.
@@ -242,7 +272,7 @@ The tab order and the drag direction of the lens then follow the language. Check
 
 ```bash
 git clone https://github.com/yahyakhalid/flutter-uikit-liquid-glass.git
-cd flutter-uikit-liquid-glass
+cd flutter-uikit-liquid-glass/example
 flutter run    # an iOS 26 simulator shows native glass; Android shows the Dart fallback
 ```
 
@@ -265,7 +295,7 @@ flutter analyze
 flutter test
 ```
 
-The widget tests cover the Dart side: the fallback, tab switching, Arabic (right to left), that the last item clears the bar, and that the native view is chosen on iOS 26. The Swift file builds as is with Xcode 26.5, and the native views were checked on the iOS 26.5 simulator; on an iOS 18.6 simulator the app launches with the Dart bar ([screenshot](docs/images/shot-ios18-fallback.png)). The native path is covered by an integration test, run on an iOS 26 simulator or device:
+The widget tests cover the Dart side: the fallback, tab switching, Arabic (right to left), that the last item clears the bar, and that the native view is chosen on iOS 26. The Swift file builds as is with Xcode 26.5, and the native views were checked on the iOS 26.5 simulator; on an iOS 18.6 simulator the app launches with the Dart bar ([screenshot](doc/images/shot-ios18-fallback.png)). The native path is covered by an integration test, run on an iOS 26 simulator or device:
 
 ```bash
 flutter test integration_test -d <device id>
@@ -274,18 +304,18 @@ flutter test integration_test -d <device id>
 ## Project layout
 
 ```text
-lib/glass/glass_support.dart   the one-time probe
-lib/glass/glass_surface.dart   GlassSurface: UIGlassEffect, or the Dart glass
-lib/glass/glass_tab_bar.dart   GlassTabBar: UITabBar, or a Dart bar
-lib/glass/dart_glass.dart      the Dart fallback
-ios/Runner/LiquidGlass.swift   every native piece, in one file
-lib/demo/                      the demo app (pages, colours, strings)
-integration_test/              the native path, run on an iOS 26 simulator or device
+lib/src/glass_support.dart   the one-time probe
+lib/src/glass_surface.dart   GlassSurface: UIGlassEffect, or the Dart glass
+lib/src/glass_tab_bar.dart   GlassTabBar: UITabBar, or a Dart bar
+lib/src/dart_glass.dart      the Dart fallback
+ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift   every native piece, in one file
+example/                       the demo app (pages, colours, strings)
+example/integration_test/      the native path, run on an iOS 26 simulator or device
 PROMPT.md, PROMPT.ar.md        the ready-made prompt for AI agents (built by tool/build_prompt.py)
 AGENTS.md                      notes for agents working on this repository
 ```
 
-To use it in your own app, copy `lib/glass/` and `ios/Runner/LiquidGlass.swift`, add the Swift file to the Runner target in Xcode, and add the `LiquidGlass.register` line to your `AppDelegate`.
+To use it without the package, copy `lib/src/` and `ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift`, paste the Swift file into your Runner target (or the end of `AppDelegate.swift`), and add the `LiquidGlass.register` line to your `AppDelegate`.
 
 ## License
 

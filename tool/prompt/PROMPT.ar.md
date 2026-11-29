@@ -8,6 +8,10 @@
 
 ---
 
+## الطريق الأسرع: المكتبة
+
+إذا كان المستخدم لا يمانع إضافة اعتمادية، فاستخدم المكتبة بدل نسخ الكود: شغّل `flutter pub add uikit_liquid_glass`، واستورد `package:uikit_liquid_glass/uikit_liquid_glass.dart`، ثم نفّذ الخطوة 4 (الفحص) والخطوة 5 (الاستخدام) والخطوة 7 (الفحوص) أدناه. تجاوز الخطوات 1 إلى 3، لأن المكتبة تسجّل كودها الأصلي بنفسها. ولا تتّبع الخطوات اليدوية إلا إذا أراد المستخدم تطبيقاً بلا اعتماديات.
+
 ## المهمة
 
 أضف **زجاج آبل السائل** (Liquid Glass في iOS 26) إلى هذا التطبيق، من دون أي مكتبة خارجية:
@@ -40,7 +44,7 @@
 أضف كود Swift التالي إلى هدف **Runner**، بإحدى طريقتين. **إذا كنت لا تستطيع بناء تطبيق iOS بنفسك لتتأكد، فاختر الطريقة الأولى**، لأن تعديل `project.pbxproj` يدوياً من دون بناء قد يكسر المشروع من دون أن يظهر أي خطأ.
 
 - **الأبسط، بلا تعديل على مشروع Xcode:** الصق الكتلة في آخر `ios/Runner/AppDelegate.swift`، بعد صنف `AppDelegate`، ولا تنسخ أول سطرين منها (`import Flutter` و`import UIKit`)، لأنهما موجودان في الملف أصلاً. تكرارهما لا يضر، لكنه غير مرتّب.
-- **الأرتب:** أنشئ ملف `ios/Runner/LiquidGlass.swift` فيه الكتلة كلها، ثم أضفه إلى هدف Runner. إما أن تطلب من المستخدم سحبه إلى Runner داخل Xcode، أو تعدّل `ios/Runner.xcodeproj/project.pbxproj` بنفسك. انتبه: الملف الذي لا يدخل الهدف لا يُبنى أصلاً، فينهار التطبيق وهو يبحث عن `LiquidGlass`. تعديل الـ pbxproj أربعة إدخالات تنسخها من إدخالات `AppDelegate.swift` الموجودة، ولكل واحد معرّف جديد فريد من 24 خانة hex:
+- **الأرتب:** أنشئ ملف `ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift` فيه الكتلة كلها، ثم أضفه إلى هدف Runner. إما أن تطلب من المستخدم سحبه إلى Runner داخل Xcode، أو تعدّل `ios/Runner.xcodeproj/project.pbxproj` بنفسك. انتبه: الملف الذي لا يدخل الهدف لا يُبنى أصلاً، فينهار التطبيق وهو يبحث عن `LiquidGlass`. تعديل الـ pbxproj أربعة إدخالات تنسخها من إدخالات `AppDelegate.swift` الموجودة، ولكل واحد معرّف جديد فريد من 24 خانة hex:
   - `PBXBuildFile`؛
   - `PBXFileReference`؛
   - ابن في `PBXGroup` الخاص بـ Runner؛
@@ -50,7 +54,7 @@
 
 <div dir="ltr">
 
-{{FILE:ios/Runner/LiquidGlass.swift}}
+{{FILE:ios/uikit_liquid_glass/Sources/uikit_liquid_glass/LiquidGlass.swift}}
 
 </div>
 
@@ -102,21 +106,21 @@ override func application(
 
 <div dir="ltr">
 
-`lib/glass/glass_support.dart`:
+`lib/src/glass_support.dart`:
 
-{{FILE:lib/glass/glass_support.dart}}
+{{FILE:lib/src/glass_support.dart}}
 
-`lib/glass/dart_glass.dart`:
+`lib/src/dart_glass.dart`:
 
-{{FILE:lib/glass/dart_glass.dart}}
+{{FILE:lib/src/dart_glass.dart}}
 
-`lib/glass/glass_surface.dart`:
+`lib/src/glass_surface.dart`:
 
-{{FILE:lib/glass/glass_surface.dart}}
+{{FILE:lib/src/glass_surface.dart}}
 
-`lib/glass/glass_tab_bar.dart`:
+`lib/src/glass_tab_bar.dart`:
 
-{{FILE:lib/glass/glass_tab_bar.dart}}
+{{FILE:lib/src/glass_tab_bar.dart}}
 
 </div>
 
